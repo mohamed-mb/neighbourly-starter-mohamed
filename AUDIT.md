@@ -130,3 +130,4 @@ Constraints
 least 44px
 
 Feature Pitch
+Event detail view. Like in Mobile Screens, clicking a card shows the full description, time, location and other information.
