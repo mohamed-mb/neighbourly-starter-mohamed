@@ -56,7 +56,8 @@ body {
 }
 
 .container {
-  width: 1100px;
+  width: 100%;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -98,7 +99,7 @@ body {
 }
 
 #events .card h3 {
-  color: #2e7d6b !important;
+  color: #2e7d6b;
   margin-top: 0;
 }
 
@@ -131,7 +132,8 @@ body {
 #rsvp-form select,
 #rsvp-form textarea {
   display: block;
-  width: 500px;
+  width: 100%; 
+  max-width: 500px;
   padding: 10px;
   margin-bottom: 12px;
   font-size: 16px;
