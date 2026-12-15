@@ -51,6 +51,7 @@ function renderEvents(list) {
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
         <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
+        <div class="details-btn">View Details</div>
       </div>
     `;
   }

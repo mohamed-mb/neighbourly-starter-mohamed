@@ -1,0 +1,9 @@
+
+.details-btn {
+  display: inline-block;
+  background: #439f47;
+  color: #ffffff;
+  padding: 8px 14px;
+  margin-top: 10px;
+  cursor: pointer;
+}
