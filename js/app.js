@@ -107,6 +107,8 @@ function loadWeather() {
 
 // RSVP form
 document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  
   var name = document.getElementById('name').value;
   var email = document.getElementById('email').value;
   var eventId = document.getElementById('event-select').value;
