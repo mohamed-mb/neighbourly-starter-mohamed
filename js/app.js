@@ -107,7 +107,7 @@ async function loadWeather() {
       "http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true";
     const data = await getJSON(weatherAPI);
     document.getElementById("weather").textContent =
-      "Today at the centre: " + data.current.temperature_2m + "&deg;C";
+      "Today at the centre: " + data.current_weather.temperature + "&deg;C";
   } catch (error) {
     console.error("Error fetching weather data:", error);
   }
