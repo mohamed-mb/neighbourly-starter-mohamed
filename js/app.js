@@ -69,7 +69,7 @@ document.getElementById('search').addEventListener('input', function () {
   var term = document.getElementById('search').value;
   var results = [];
   for (var i = 0; i < events.length; i++) {
-    if (events[i].title.includes(term)) {
+    if (events[i].title.toLowerCase().includes(term.toLowerCase())) {
       results.push(events[i]);
     }
   }
