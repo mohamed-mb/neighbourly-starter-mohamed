@@ -50,8 +50,14 @@ function renderEvents(list) {
         <div class="event-meta">${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
-        <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
-        <div class="details-btn">View Details</div>
+
+        <div class="card-actions">
+         <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
+         <div class="details-btn">View Details</div>
+         <button type="button" class="bookmark-btn" aria-label="Bookmark ${ev.title}" aria-pressed="false">
+           <img src="img/bookmark-off.png" alt="" class="bookmark-img">
+          </button>
+         </div>
       </div>
     `;
   }
@@ -108,7 +114,9 @@ async function loadWeather() {
       "http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true";
     const data = await getJSON(weatherAPI);
     document.getElementById("weather").textContent =
-      "Today at the centre: " + data.current_weather.temperature + data.current_weather_units.temperature;
+      "Today at the centre: " +
+      data.current_weather.temperature +
+      data.current_weather_units.temperature;
   } catch (error) {
     console.error("Error fetching weather data:", error);
   }

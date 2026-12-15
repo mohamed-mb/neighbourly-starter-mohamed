@@ -7,3 +7,32 @@
   margin-top: 10px;
   cursor: pointer;
 }
+
+.bookmark-img {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.card-actions .rsvp-btn, .card-actions .details-btn {
+  margin-top: 0;
+}
+
+.bookmark-btn {
+  margin-left: auto;      /* this pushes the icon to the right edge */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.bookmark-img { width: 28px; height: 28px; display: block; margin: auto; }
