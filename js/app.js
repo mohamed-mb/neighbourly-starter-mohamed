@@ -96,13 +96,16 @@ for (var b = 0; b < buttons.length; b++) {
 }
 
 // weather for the centre (Toronto)
-function loadWeather() {
-  fetch('http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
-    .then(function (response) {
-      var data = response.json();
-      document.getElementById('weather').innerHTML =
+async function loadWeather() {
+  try{
+    const weatherAPI = 'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true';
+    const response = await fetch(weatherAPI);
+    var data = await response.json();
+    document.getElementById('weather').textContent =
         'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
-    });
+  } catch (error) {
+    console.error('Error fetching weather data:', error);
+  }
 }
 
 // RSVP form
