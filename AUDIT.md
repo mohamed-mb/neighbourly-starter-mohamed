@@ -106,8 +106,7 @@ What: Objects are stored as [object Object].
 Where: js/app.js 124; fails when read at 131
 Evidence: Submit once, then check Local Storage and the console. You'll see the bad value and a SyntaxError.
 
-17.Navigation not keyboard accessible (High)
-
+17. Navigation not keyboard accessible (High)
 What: The navigation items are clickable divs, not links. They can't receive keyboard focus, don't respond to Enter and aren't announced as links.
 Where: index.html, lines 14–16
 Evidence:
@@ -130,4 +129,4 @@ Constraints
 least 44px
 
 Feature Pitch
-Event detail view. Like in Mobile Screens, clicking a card shows the full description, time, location and other information.
+Event detail view with save event. Like in Mobile Screens, clicking a card shows the full description, time, location and other information.
