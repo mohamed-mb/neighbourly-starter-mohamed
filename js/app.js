@@ -8,18 +8,24 @@ console.log('newsletter key loaded', NEWSLETTER_API_KEY);
 var events = [];
 var rsvps = [];
 
-function loadEvents() {
-  fetch('data/events.json')
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      events = data;
-      sortEvents();
-      renderEvents(events);
-      fillEventSelect();
-      console.log('events', events);
-    });
+
+async function getJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadEvents() {
+  try{
+    events = await getJSON('data/events.json');
+    sortEvents();
+    renderEvents(events);
+    fillEventSelect();
+    console.log('events', events);
+  }
+  catch (error) {
+    console.error('Error loading events:', error);
+  }
 }
 
 function sortEvents() {
@@ -99,8 +105,7 @@ for (var b = 0; b < buttons.length; b++) {
 async function loadWeather() {
   try{
     const weatherAPI = 'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true';
-    const response = await fetch(weatherAPI);
-    var data = await response.json();
+    const data = await getJSON(weatherAPI);
     document.getElementById('weather').textContent =
         'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
   } catch (error) {
