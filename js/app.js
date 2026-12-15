@@ -108,7 +108,7 @@ function loadWeather() {
 // RSVP form
 document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   e.preventDefault();
-  
+
   var name = document.getElementById('name').value;
   var email = document.getElementById('email').value;
   var eventId = document.getElementById('event-select').value;
@@ -125,7 +125,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   rsvps.push({ name: name, email: email, event: ev.title });
   localStorage.setItem('rsvps', rsvps);
 
-  document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+  document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
   renderRecent();
 });
 
