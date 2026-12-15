@@ -20,23 +20,23 @@
     <main id="main" class="container">
       <div id="weather" class="weather">Loading weather…</div>
 
-      <section id="events-section">
-        <h1>Upcoming Events</h1>
+      <section id="events-section" aria-labelledby="events-title">
+        <h1 id="events-title">Upcoming Events</h1>
 
         <input type="text" id="search" placeholder="Search events" />
 
-        <div id="filters">
-          <button class="filter-btn" data-category="all">
-            <span>All</span>
+        <div id="filters" role="group" aria-label="Event category filters">
+          <button type="button" class="filter-btn" data-category="all" aria-pressed="true">
+            All
           </button>
-          <button class="filter-btn" data-category="Workshop">
-            <span>Workshops</span>
+          <button type="button" class="filter-btn" data-category="Workshop" aria-pressed="false">
+            Workshops
           </button>
-          <button class="filter-btn" data-category="Social">
-            <span>Social</span>
+          <button type="button" class="filter-btn" data-category="Social" aria-pressed="false">
+            Social
           </button>
-          <button class="filter-btn" data-category="Sports">
-            <span>Sports</span>
+          <button type="button" class="filter-btn" data-category="Sports" aria-pressed="false">
+            Sports
           </button>
         </div>
 
@@ -45,8 +45,8 @@
         <div style="clear: both"></div>
       </section>
 
-      <section id="rsvp">
-        <h4 id="rsvp">RSVP for an event</h4>
+      <section id="rsvp" aria-labelledby="rsvp-title">
+        <h4 id="rsvp-title">RSVP for an event</h4>
         <form id="rsvp-form">
           <label for="name">Your name</label>
           <input type="text" id="name" placeholder="Your name" name="name" required autocomplete="name" />
@@ -68,13 +68,13 @@
         <div id="success" class="success"></div>
       </section>
 
-      <section id="recent">
-        <h4>Recent RSVPs</h4>
+      <section id="recent" aria-labelledby="recent-title">
+        <h4 id="recent-title">Recent RSVPs</h4>
         <ul id="recent-list"></ul>
       </section>
 
-      <section id="about">
-        <h4>About Neighbourly</h4>
+      <section id="about" aria-labelledby="about-title">
+        <h4 id="about-title">About Neighbourly</h4>
         <p class="about-text">
           Neighbourly is the events board for our community centre. Workshops,
           socials and sports for every age. All events are free unless noted.
