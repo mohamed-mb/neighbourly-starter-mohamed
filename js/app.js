@@ -2,12 +2,11 @@
 // v0.3 - last updated by contractor
 
 // TODO: move this somewhere safe before launch
-var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
+var NEWSLETTER_API_KEY = "DEMO-KEY-not-real-123";
+console.log("newsletter key loaded", NEWSLETTER_API_KEY);
 
 var events = [];
 var rsvps = [];
-
 
 async function getJSON(url) {
   const res = await fetch(url);
@@ -16,15 +15,14 @@ async function getJSON(url) {
 }
 
 async function loadEvents() {
-  try{
-    events = await getJSON('data/events.json');
+  try {
+    events = await getJSON("data/events.json");
     sortEvents();
     renderEvents(events);
     fillEventSelect();
-    console.log('events', events);
-  }
-  catch (error) {
-    console.error('Error loading events:', error);
+    console.log("events", events);
+  } catch (error) {
+    console.error("Error loading events:", error);
   }
 }
 
@@ -36,15 +34,15 @@ function sortEvents() {
 }
 
 function renderEvents(list) {
-  var container = document.getElementById('events');
-  container.innerHTML = '';
+  var container = document.getElementById("events");
+  container.innerHTML = "";
   for (var i = 0; i < list.length; i++) {
     var ev = list[i];
     var status;
     if (ev.spotsLeft === 0) {
-      status = 'Full';
+      status = "Full";
     } else {
-      status = ev.spotsLeft + ' spots left';
+      status = ev.spotsLeft + " spots left";
     }
     container.innerHTML += `
       <div class="card">
@@ -59,20 +57,21 @@ function renderEvents(list) {
 }
 
 function fillEventSelect() {
-  var select = document.getElementById('event-select');
+  var select = document.getElementById("event-select");
   for (var i = 0; i < events.length; i++) {
-    select.innerHTML += '<option value="' + events[i].id + '">' + events[i].title + '</option>';
+    select.innerHTML +=
+      '<option value="' + events[i].id + '">' + events[i].title + "</option>";
   }
 }
 
 function goToRsvp(id) {
-  document.getElementById('event-select').value = id;
-  location.href = '#rsvp';
+  document.getElementById("event-select").value = id;
+  location.href = "#rsvp";
 }
 
 // search
-document.getElementById('search').addEventListener('input', function () {
-  var term = document.getElementById('search').value;
+document.getElementById("search").addEventListener("input", function () {
+  var term = document.getElementById("search").value;
   var results = [];
   for (var i = 0; i < events.length; i++) {
     if (events[i].title.toLowerCase().includes(term.toLowerCase())) {
@@ -83,11 +82,11 @@ document.getElementById('search').addEventListener('input', function () {
 });
 
 // category filter
-var buttons = document.querySelectorAll('.filter-btn');
+var buttons = document.querySelectorAll(".filter-btn");
 for (var b = 0; b < buttons.length; b++) {
-  buttons[b].addEventListener('click', function (e) {
+  buttons[b].addEventListener("click", function (e) {
     var category = e.target.dataset.category;
-    if (category == 'all') {
+    if (category == "all") {
       renderEvents(events);
       return;
     }
@@ -103,26 +102,27 @@ for (var b = 0; b < buttons.length; b++) {
 
 // weather for the centre (Toronto)
 async function loadWeather() {
-  try{
-    const weatherAPI = 'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true';
+  try {
+    const weatherAPI =
+      "http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true";
     const data = await getJSON(weatherAPI);
-    document.getElementById('weather').textContent =
-        'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
+    document.getElementById("weather").textContent =
+      "Today at the centre: " + data.current.temperature_2m + "&deg;C";
   } catch (error) {
-    console.error('Error fetching weather data:', error);
+    console.error("Error fetching weather data:", error);
   }
 }
 
 // RSVP form
-document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+document.getElementById("rsvp-form").addEventListener("submit", function (e) {
   e.preventDefault();
 
-  var name = document.getElementById('name').value;
-  var email = document.getElementById('email').value;
-  var eventId = document.getElementById('event-select').value;
+  var name = document.getElementById("name").value;
+  var email = document.getElementById("email").value;
+  var eventId = document.getElementById("event-select").value;
 
-  if (name == '') {
-    alert('Please enter your name');
+  if (name == "") {
+    alert("Please enter your name");
   }
 
   var ev;
@@ -130,19 +130,26 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     if (events[i].id == eventId) ev = events[i];
   }
 
-  rsvps.push({ name: name, email: email, event: ev.title });
-  localStorage.setItem('rsvps', rsvps);
+  try {
+    rsvps.push({ name: name, email: email, event: ev.title });
+    let rsvpsJSON = JSON.stringify(rsvps);
+    localStorage.setItem("rsvps", rsvpsJSON);
 
-  document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
-  renderRecent();
+    document.getElementById("success").textContent =
+      "Thanks " + name + ", see you there!";
+    renderRecent();
+  } catch (error) {
+    console.error("Error saving RSVP:", error);
+  }
 });
 
 function renderRecent() {
-  rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
-  var list = document.getElementById('recent-list');
-  list.innerHTML = '';
+  rsvps = JSON.parse(localStorage.getItem("rsvps")) || [];
+  var list = document.getElementById("recent-list");
+  list.innerHTML = "";
   for (var i = 0; i < rsvps.length; i++) {
-    list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+    list.innerHTML +=
+      "<li>" + rsvps[i].name + " is going to " + rsvps[i].event + "</li>";
   }
 }
 
