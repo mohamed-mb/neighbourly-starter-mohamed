@@ -6,7 +6,9 @@ var NEWSLETTER_API_KEY = "DEMO-KEY-not-real-123";
 console.log("newsletter key loaded", NEWSLETTER_API_KEY);
 
 var events = [];
+var eventDetails = [];
 var rsvps = [];
+var bookmarks = [];
 
 async function getJSON(url) {
   const res = await fetch(url);
@@ -17,6 +19,7 @@ async function getJSON(url) {
 async function loadEvents() {
   try {
     events = await getJSON("data/events.json");
+    eventDetails = await getJSON("data/eventsDetails.json");
     sortEvents();
     renderEvents(events);
     fillEventSelect();
@@ -53,8 +56,8 @@ function renderEvents(list) {
 
         <div class="card-actions">
          <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
-         <div class="details-btn">View Details</div>
-         <button type="button" class="bookmark-btn" aria-label="Bookmark ${ev.title}" aria-pressed="false">
+         <button type="button" class="details-btn" onclick="goToDetails(${ev.id})">View Details</button>
+         <button type="button" class="bookmark-btn" onclick="toggleBookmark(${ev.id}, this)" aria-label="Bookmark ${ev.title}" aria-pressed="false">
            <img src="img/bookmark-off.png" alt="" class="bookmark-img">
           </button>
          </div>

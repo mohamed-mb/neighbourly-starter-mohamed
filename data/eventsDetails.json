@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "schedule": {
+      "doorsOpen": "9:45 AM",
+      "startTime": "10:00 AM",
+      "endTime": "12:00 PM"
+    },
+    "audience": "Beginners welcome",
+    "whatToBring": ["Clothes that can get messy"],
+    "provided": ["Clay", "Tools", "Apron"],
+    "accessibility": "Contact the centre to confirm current access arrangements.",
+    "registrationInfo": "Advance registration recommended."
+  },
+  {
+    "id": 2,
+    "schedule": {
+      "doorsOpen": "5:45 PM",
+      "startTime": "6:00 PM",
+      "endTime": "8:00 PM"
+    },
+    "audience": "All ages",
+    "whatToBring": ["A dish to share, if you wish"],
+    "provided": ["Serving utensils", "Water"],
+    "accessibility": "Contact the centre to confirm current access arrangements.",
+    "registrationInfo": "Please register so the organizers can plan seating."
+  },
+  {
+    "id": 3,
+    "schedule": {
+      "doorsOpen": "6:15 PM",
+      "startTime": "6:30 PM",
+      "endTime": "8:00 PM"
+    },
+    "audience": "Adults; all skill levels",
+    "whatToBring": ["Indoor athletic shoes", "Water bottle"],
+    "provided": ["Basketballs"],
+    "accessibility": "Contact the centre to discuss participation and access needs.",
+    "registrationInfo": "Drop-ins welcome if space is available."
+  },
+  {
+    "id": 4,
+    "schedule": {
+      "doorsOpen": "1:45 PM",
+      "startTime": "2:00 PM",
+      "endTime": "4:00 PM"
+    },
+    "audience": "Job seekers",
+    "whatToBring": ["A printed resume or a laptop"],
+    "provided": ["One-on-one review"],
+    "accessibility": "Contact the centre to confirm current access arrangements.",
+    "registrationInfo": "Book a review time in advance."
+  },
+  {
+    "id": 5,
+    "schedule": {
+      "doorsOpen": "6:15 PM",
+      "startTime": "6:30 PM",
+      "endTime": "9:00 PM"
+    },
+    "audience": "Families and newcomers welcome",
+    "whatToBring": ["A favourite game, if you wish"],
+    "provided": ["Board games", "Snacks"],
+    "accessibility": "Contact the centre to confirm current access arrangements.",
+    "registrationInfo": "Drop-ins welcome; registration helps estimate attendance."
+  },
+  {
+    "id": 6,
+    "schedule": {
+      "doorsOpen": "9:45 AM",
+      "startTime": "10:00 AM",
+      "endTime": "11:00 AM"
+    },
+    "audience": "Children ages 6–12; beginners",
+    "whatToBring": ["Warm clothing", "Gloves"],
+    "provided": ["Skate helmets available to borrow"],
+    "accessibility": "Contact the centre to discuss participation and access needs.",
+    "registrationInfo": "Advance registration required; confirm skate availability."
+  },
+  {
+    "id": 7,
+    "schedule": {
+      "doorsOpen": "1:45 PM",
+      "startTime": "2:00 PM",
+      "endTime": "3:30 PM"
+    },
+    "audience": "Older adults; no experience needed",
+    "whatToBring": ["Nothing required"],
+    "provided": ["Laptop"],
+    "accessibility": "Contact the centre to confirm current access arrangements.",
+    "registrationInfo": "Advance registration recommended; spaces may be limited."
+  },
+  {
+    "id": 8,
+    "schedule": {
+      "doorsOpen": "6:15 PM",
+      "startTime": "6:30 PM",
+      "endTime": "8:00 PM"
+    },
+    "audience": "All ages; children should attend with an adult",
+    "whatToBring": ["Weather-appropriate clothing", "Comfortable walking shoes"],
+    "provided": ["Hot chocolate after the walk"],
+    "accessibility": "Outdoor route conditions may vary; contact the centre about access needs.",
+    "registrationInfo": "Registration recommended for group planning."
+  }
+]

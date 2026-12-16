@@ -5,6 +5,8 @@
   color: #ffffff;
   padding: 8px 14px;
   margin-top: 10px;
+  border: none;
+  font: inherit;
   cursor: pointer;
 }
 
@@ -24,6 +26,50 @@
 }
 .card-actions .rsvp-btn, .card-actions .details-btn {
   margin-top: 0;
+}
+
+#details-dialog {
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  color: #333333;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+#details-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#details-dialog h2 {
+  margin: 0 44px 16px 0;
+  color: #2e7d6b;
+}
+
+#details-dialog p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #edf5f2;
+  color: #2e7d6b;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+  background: #dcebe6;
 }
 
 .bookmark-btn {
