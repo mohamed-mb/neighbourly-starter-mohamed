@@ -23,7 +23,6 @@ async function loadEvents() {
     sortEvents();
     renderEvents(events);
     fillEventSelect();
-    console.log("events", events);
   } catch (error) {
     console.error("Error loading events:", error);
   }
@@ -34,6 +33,16 @@ function sortEvents() {
     if (a.date > b.date) return 1;
     return -1;
   });
+}
+
+function getSavedBookmarks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("bookmarks") || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    console.error("Error loading bookmarks:", error);
+    return [];
+  }
 }
 
 function renderEvents(list) {
@@ -47,6 +56,13 @@ function renderEvents(list) {
     } else {
       status = ev.spotsLeft + " spots left";
     }
+
+    const isBookmarked = getSavedBookmarks().some(
+      (bookmark) =>
+        String(bookmark.eventId) === String(ev.id) &&
+        bookmark.isBookmarked === "yes",
+    );
+
     container.innerHTML += `
       <div class="card">
         <h3>${ev.title}</h3>
@@ -57,8 +73,14 @@ function renderEvents(list) {
         <div class="card-actions">
          <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
          <button type="button" class="details-btn" onclick="goToDetails(${ev.id})">View Details</button>
-         <button type="button" class="bookmark-btn" onclick="toggleBookmark(${ev.id}, this)" aria-label="Bookmark ${ev.title}" aria-pressed="false">
-           <img src="img/bookmark-off.png" alt="" class="bookmark-img">
+         <button type="button" class="bookmark-btn" onclick="toggleBookmark(${ev.id}, this)" 
+                aria-label="${isBookmarked ? "Remove bookmark for" : "Bookmark"} ${ev.title}"
+                aria-pressed="${isBookmarked}">
+           <img
+             src="${isBookmarked ? "img/bookmark-on.png" : "img/bookmark-off.png"}"
+             alt=""
+            class="bookmark-img"
+          >
           </button>
          </div>
       </div>
