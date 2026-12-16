@@ -136,7 +136,7 @@ for (var b = 0; b < buttons.length; b++) {
 async function loadWeather() {
   try {
     const weatherAPI =
-      "http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true";
+      "https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current_weather=true";
     const data = await getJSON(weatherAPI);
     document.getElementById("weather").textContent =
       "Today at the centre: " +
