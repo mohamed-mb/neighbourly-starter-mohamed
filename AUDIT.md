@@ -110,7 +110,6 @@ Evidence: Submit once, then check Local Storage and the console. You'll see the 
 What: The navigation items are clickable divs, not links. They can't receive keyboard focus, don't respond to Enter and aren't announced as links.
 Where: index.html, lines 14–16
 Evidence:
-
 Open the page and click in the address bar.
 Press Tab repeatedly to move into the page.
 Focus skips "Events", "RSVP" and "About" and goes to the search box. You may not see it move, because your CSS also removes the focus outline.
