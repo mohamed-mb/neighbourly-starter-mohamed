@@ -3,7 +3,7 @@
 
 // TODO: move this somewhere safe before launch
 var NEWSLETTER_API_KEY = "DEMO-KEY-not-real-123";
-console.log("newsletter key loaded", NEWSLETTER_API_KEY);
+//console.log("newsletter key loaded", NEWSLETTER_API_KEY);
 
 var events = [];
 var eventDetails = [];
